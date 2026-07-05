@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Stock Portfolio Tracker</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- ==================== HEADER ==================== -->
+
+        <div class="header">
+
+            <div>
+                <h1>📈 Stock Portfolio Tracker</h1>
+
+                <p class="welcome">
+                    Welcome,
+                    <strong id="username">Investor</strong>
+                </p>
+            </div>
+
+            <button id="logoutBtn" class="logout-btn">
+                🚪 Logout
+            </button>
+
+        </div>
+
+        <div id="message"></div>
+
+        <!-- ==================== FORM ==================== -->
+
+        <div class="form-container">
+
+            <form id="stockForm">
+
+                <input type="hidden" id="stockId">
+
+                <div class="row">
+
+                    <div class="field">
+                        <label>Company Name</label>
+                        <input type="text" id="companyName" placeholder="Example: TCS" required>
+                    </div>
+
+                    <div class="field">
+                        <label>No. of Shares</label>
+                        <input type="number" id="shares" min="1" required>
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="field">
+                        <label>Purchase Price</label>
+                        <input type="number" id="purchasePrice" step="0.01" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Current Price</label>
+                        <input type="number" id="currentPrice" step="0.01" required>
+                    </div>
+
+                </div>
+
+                <div class="button-group">
+
+                    <button type="submit" id="saveBtn">
+                        Save Stock
+                    </button>
+
+                    <button type="reset" id="resetBtn">
+                        Clear
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <!-- ==================== SUMMARY ==================== -->
+
+        <div class="summary">
+
+            <!-- ==================== SUMMARY ==================== -->
+
+            <div class="summary">
+
+                <div class="card">
+                    <h3>Total Investment</h3>
+                    <p id="totalInvestment">₹0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Market Value</h3>
+                    <p id="marketValue">₹0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Profit</h3>
+                    <p id="totalProfit">₹0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Loss</h3>
+                    <p id="totalLoss">₹0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Overall Profit/Loss</h3>
+                    <p id="overallPL">₹0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Dividend</h3>
+                    <p id="totalDividend">₹0</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ==================== SEARCH ==================== -->
+
+        <div class="search-box">
+
+            <input type="text" id="search" placeholder="Search company...">
+
+        </div>
+
+        <!-- ==================== TABLE ==================== -->
+
+        <table id="stockTable">
+            <thead>
+                <tr>
+                    <th>Sr No.</th>
+                    <th>Company Name</th>
+                    <th>No. of Shares</th>
+                    <th>Purchase Price</th>
+                    <th>Total Investment</th>
+                    <th>Current Price</th>
+                    <th>Market Value</th>
+                    <th>Profit / Loss</th>
+                    <th>Profit / Loss %</th>
+                    <th>Dividend Declared</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="tableBody">
+
+            </tbody>
+
+        </table>
+
+        <div class="export-container">
+            <button type="button" id="exportBtn">
+                📊 Export to Excel
+            </button>
+        </div>
+
+    </div>
+
+    <div id="dividendModal" class="modal">
+
+        <div class="modal-content">
+
+            <span class="close" onclick="closeDividendModal()">
+                &times;
+            </span>
+
+            <h2>Dividend History</h2>
+
+            <input type="hidden" id="selectedStockId">
+
+            <div class="dividend-form">
+
+                <input type="date" id="dividendDate">
+
+                <input type="number" id="amountPerShare" placeholder="Dividend per Share" step="0.01" min="0">
+
+                <button type="button" onclick="addDividend()">
+                    Add Dividend
+                </button>
+
+            </div>
+
+            <br>
+
+            <table class="dividendTable">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Dividend / Share</th>
+                        <th>Shares</th>
+                        <th>Total Dividend</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+
+                <tbody id="dividendBody">
+
+                </tbody>
+
+            </table>
+
+            <br>
+
+            <h3>
+                Total Dividend :
+                <span id="dividendTotal">
+                    ₹0
+                </span>
+            </h3>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

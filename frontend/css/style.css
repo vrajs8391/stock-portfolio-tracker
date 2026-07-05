@@ -1,0 +1,439 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    padding:30px;
+}
+
+.container{
+    max-width:1400px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:30px;
+    color:#1f2937;
+}
+
+/* ================= FORM ================= */
+
+.form-container{
+    background:#fff;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,.15);
+    margin-bottom:30px;
+}
+
+.row{
+    display:flex;
+    gap:20px;
+    margin-bottom:20px;
+}
+
+.field{
+    flex:1;
+}
+
+.field label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:bold;
+}
+
+.field input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:15px;
+}
+
+.field input:focus{
+    outline:none;
+    border-color:#007bff;
+}
+
+.button-group{
+    display:flex;
+    gap:15px;
+    margin-top:15px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:15px;
+    transition:.3s;
+}
+
+#saveBtn{
+    background:#007bff;
+    color:white;
+}
+
+#saveBtn:hover{
+    background:#0056b3;
+}
+
+#resetBtn{
+    background:#6c757d;
+    color:white;
+}
+
+#resetBtn:hover{
+    background:#555;
+}
+
+/* ================= SUMMARY ================= */
+
+.summary{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card{
+    flex: 1 1 220px;
+    min-width: 220px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,.15);
+    transition: transform .2s ease;
+}
+
+.card:hover{
+    transform: translateY(-4px);
+}
+
+.card h3{
+    margin-bottom: 10px;
+    color: #555;
+    font-size: 18px;
+}
+
+.card p{
+    font-size: 26px;
+    font-weight: bold;
+    color: #007bff;
+    margin: 0;
+}
+
+/* ================= SEARCH ================= */
+
+.search-box{
+    margin-bottom:20px;
+}
+
+.search-box input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+/* ================= TABLE ================= */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0 2px 8px rgba(0,0,0,.15);
+}
+
+thead{
+    background:#007bff;
+    color:white;
+}
+
+th,
+td{
+    padding:12px;
+    border:1px solid #ddd;
+    text-align:center;
+}
+
+tbody tr:nth-child(even){
+    background:#f9f9f9;
+}
+
+tbody tr:hover{
+    background:#eef5ff;
+}
+
+/* ================= ACTION BUTTONS ================= */
+
+.editBtn{
+    background:#28a745;
+    color:white;
+    margin-right:5px;
+}
+
+.editBtn:hover{
+    background:#1f8b39;
+}
+
+.deleteBtn{
+    background:#dc3545;
+    color:white;
+}
+
+.deleteBtn:hover{
+    background:#b52b38;
+}
+
+/* ================= PROFIT / LOSS ================= */
+
+.profit{
+    color:green;
+    font-weight:bold;
+}
+
+.loss{
+    color:red;
+    font-weight:bold;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:900px){
+
+    .row{
+        flex-direction:column;
+    }
+
+    .summary{
+        flex-direction:column;
+    }
+
+    table{
+        display:block;
+        overflow-x:auto;
+        white-space:nowrap;
+    }
+
+}
+
+/* ================= MESSAGE ================= */
+
+#message{
+    display:none;
+    padding:15px;
+    margin-bottom:20px;
+    border-radius:6px;
+    font-weight:bold;
+    text-align:center;
+}
+
+.success{
+    display:block !important;
+    background:#d4edda;
+    color:#155724;
+    border:1px solid #c3e6cb;
+}
+
+.error{
+    display:block !important;
+    background:#f8d7da;
+    color:#721c24;
+    border:1px solid #f5c6cb;
+}
+
+/* ================= EXPORT BUTTON ================= */
+
+.export-container{
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+#exportBtn{
+    background: #198754;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#exportBtn:hover{
+    background: #146c43;
+}
+
+/* ===========================
+   DIVIDEND BUTTON
+=========================== */
+
+.dividendBtn{
+    background:#28a745;
+    color:#fff;
+    border:none;
+    padding:8px 14px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:14px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.dividendBtn:hover{
+    background:#218838;
+}
+
+
+/* ===========================
+   MODAL
+=========================== */
+
+.modal{
+    display:none;
+    position:fixed;
+    z-index:1000;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    overflow:auto;
+    background:rgba(0,0,0,.55);
+}
+
+.modal-content{
+    background:#fff;
+    width:80%;
+    max-width:900px;
+    margin:40px auto;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 5px 20px rgba(0,0,0,.3);
+}
+
+.close{
+    float:right;
+    font-size:32px;
+    font-weight:bold;
+    cursor:pointer;
+    color:#666;
+}
+
+.close:hover{
+    color:red;
+}
+
+
+/* ===========================
+   DIVIDEND FORM
+=========================== */
+
+.dividend-form{
+    display:flex;
+    gap:15px;
+    align-items:center;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+
+.dividend-form input{
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:15px;
+}
+
+.dividend-form button{
+    background:#007bff;
+    color:#fff;
+    border:none;
+    padding:10px 18px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.dividend-form button:hover{
+    background:#0056b3;
+}
+
+
+/* ===========================
+   DIVIDEND TABLE
+=========================== */
+
+.dividendTable{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+.dividendTable th{
+    background:#007bff;
+    color:#fff;
+    padding:12px;
+    border:1px solid #ddd;
+}
+
+.dividendTable td{
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:center;
+}
+
+.dividendTable tr:nth-child(even){
+    background:#f8f8f8;
+}
+
+.dividendTable tr:hover{
+    background:#eef6ff;
+}
+
+
+/* ===========================
+   TOTAL DIVIDEND
+=========================== */
+
+#dividendTotal{
+    color:green;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.welcome {
+    margin-top: 6px;
+    color: #666;
+    font-size: 15px;
+}
+
+.logout-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: #b52b3b;
+}
